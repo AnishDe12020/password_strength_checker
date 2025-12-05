@@ -1,6 +1,6 @@
 # Password Strength Checker
 
-A simple GUI password strength checker built with tkinter and regex.
+A simple GUI password strength checker built with wxPython and regex.
 
 ## Features
 
@@ -18,7 +18,7 @@ A simple GUI password strength checker built with tkinter and regex.
 ## Requirements
 
 - Python 3.8+
-- tkinter (usually included with Python)
+- wxPython 4.2.1+
 
 ## Installation
 
@@ -49,7 +49,7 @@ The checker uses regex patterns to validate:
 - Uppercase: `[A-Z]` pattern
 - Lowercase: `[a-z]` pattern
 - Digit: `\d` pattern
-- Special character: `[!@#$%^&*()_+\-=\[\]{};\':"\\|,.<>/?]` pattern
+- Special character: `[!@#$%^&*]` pattern
 
 Strength levels:
 - **Weak**: 0-2 requirements met
