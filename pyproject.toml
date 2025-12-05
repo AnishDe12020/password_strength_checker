@@ -1,0 +1,15 @@
+[project]
+name = "password-strength-checker"
+version = "1.0.0"
+description = "A simple GUI password strength checker using wxPython"
+requires-python = ">=3.8"
+dependencies = [
+    "wxpython>=4.2.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+
+
