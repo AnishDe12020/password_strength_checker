@@ -54,6 +54,8 @@ class PasswordStrengthChecker(wx.Frame):
         self.show_password_cb.SetFont(wx.Font(12, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL))
         self.input_sizer.Add(self.show_password_cb, flag=wx.ALIGN_LEFT)
 
+        self.password_value = ""
+
         content_sizer.Add(self.input_sizer, flag=wx.EXPAND | wx.BOTTOM, border=50)
 
         # Strength Section
@@ -113,10 +115,10 @@ class PasswordStrengthChecker(wx.Frame):
         self.Show()
 
     def toggle_password_visibility(self, event):
-        current_value = self.password_entry.GetValue()
+        current_value = self.password_value
         cursor_pos = self.password_entry.GetInsertionPoint()
         
-        self.input_sizer.Remove(self.password_entry)
+        self.input_sizer.Detach(self.password_entry)
         self.password_entry.Destroy()
         
         if self.show_password_cb.IsChecked():
@@ -124,20 +126,23 @@ class PasswordStrengthChecker(wx.Frame):
         else:
             style = wx.TE_PASSWORD | wx.BORDER_SIMPLE
         
-        self.password_entry = wx.TextCtrl(self.panel, style=style)
+        self.password_entry = wx.TextCtrl(self.panel, style=style, value=current_value)
         self.password_entry.SetBackgroundColour(self.input_bg)
         self.password_entry.SetForegroundColour(self.fg_color)
         self.password_entry.SetFont(wx.Font(18, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL))
         self.password_entry.SetMinSize((-1, 50))
-        self.password_entry.SetValue(current_value)
-        self.password_entry.SetInsertionPoint(cursor_pos)
+        
+        if cursor_pos <= len(current_value):
+            self.password_entry.SetInsertionPoint(cursor_pos)
         
         self.input_sizer.Insert(1, self.password_entry, flag=wx.EXPAND | wx.BOTTOM, border=15)
         self.password_entry.Bind(wx.EVT_TEXT, self.check_password_strength)
         self.panel.Layout()
+        self.password_entry.SetFocus()
 
     def check_password_strength(self, event=None):
         password = self.password_entry.GetValue()
+        self.password_value = password
         
         if not password:
             self.strength_value.SetLabel("")

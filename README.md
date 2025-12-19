@@ -57,3 +57,7 @@ Strength levels:
 - **Good**: 4 requirements met
 - **Strong**: All 5 requirements met
 
+## Screenshots
+![](images/1.png)
+![](images/2.png)
+![](images/3.png)
